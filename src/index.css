@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Modern AI Solutions Design System
+  Theme: "Celestial Blue" on a deep space background.
+  All colors are in HSL format for easy modification.
+*/
+
+@layer base {
+  :root {
+    /* Deep Space & Celestial Blue Theme */
+    --background: 222 84% 4.9%;   /* Deep, almost black, with a hint of blue */
+    --foreground: 210 40% 98%;   /* Soft white, easy on the eyes */
+
+    --card: 222 84% 6.9%;         /* Slightly lighter than background for depth */
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222 84% 6.9%;
+    --popover-foreground: 210 40% 98%;
+
+    /* Vibrant, electric blue for primary actions */
+    --primary: 217.2 91.2% 59.8%;
+    --primary-foreground: 210 40% 98%;
+
+    /* Muted blue-gray for secondary elements */
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%; /* Lighter gray for less emphasis */
+
+    /* Accent for hover states, etc. */
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    /* A more vibrant destructive red */
+    --destructive: 0 72.2% 50.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 217.2 91.2% 59.8%;    /* Focus ring uses the primary blue */
+
+    --radius: 1rem;               /* Slightly larger radius for a modern look */
+
+    /* --- Advanced UI Elements --- */
+    
+    /* Gradients for a futuristic feel */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(230 90% 65%));
+    --gradient-subtle-bg: linear-gradient(180deg, hsl(var(--background)), hsl(222 84% 2.9%));
+
+    /* Aurora effect for hero sections - a soft, glowing background */
+    --gradient-aurora: radial-gradient(ellipse 50% 80% at 50% -20%, hsl(var(--primary) / 0.3), transparent);
+    
+    /* Glassmorphism effects, tuned for the new dark theme */
+    --glass-bg: hsla(222, 84%, 6.9%, 0.5); /* Use with backdrop-filter: blur(8px) */
+    --glass-border: hsla(210, 40%, 98%, 0.1);
+    
+    /* Shadows and glows that use the theme's accent color */
+    --shadow-glow: 0 0 80px hsl(var(--primary) / 0.35);
+    --shadow-subtle: 0 10px 30px -10px hsl(0 0% 0% / 0.7);
+
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* .dark class uses the same modern theme for consistency */
+  .dark {
+    --background: 222 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222 84% 6.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222 84% 6.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 217.2 91.2% 59.8%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 72.2% 50.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    /* Apply a subtle background gradient for depth */
+    @apply bg-background text-foreground;
+    background-image: var(--gradient-subtle-bg);
+    min-height: 100vh;
+  }
+}
